@@ -666,13 +666,20 @@ document.getElementById('attach-rate').textContent = IL_DATA.labor_attach_rate.t
 // ── Weekly trend chart ───────────────────────────────────────────────────────
 (function() {
   const trends = IL_DATA.weekly_trends;
-  const maxQ = Math.max(...trends.map(w => w.quotes));
+  // Scale off whichever series is taller. Quotes are bucketed by creation date and
+  // orders by booking date, so an order booked this week against a quote created
+  // last week lands in a week its quote doesn't — the two series are NOT nested,
+  // and orders can exceed quotes in a low-volume week. Scaling off quotes alone
+  // let such a bar overflow the chart.
+  const maxQ = Math.max(...trends.map(w => Math.max(w.quotes, w.orders)), 1);
   const CHART_H = 140;
   let barsHtml = '', labelsHtml = '';
   trends.forEach(w => {
     const totalH  = Math.round((w.quotes / maxQ) * CHART_H);
     const bookedH = Math.round((w.orders / maxQ) * CHART_H);
-    const unbkH   = totalH - bookedH;
+    // Never negative: a negative height is invalid CSS and gets dropped, which made
+    // the booked segment render taller than the total it sits inside.
+    const unbkH   = Math.max(totalH - bookedH, 0);
     const conv    = w.quotes > 0 ? (w.orders / w.quotes * 100).toFixed(1) : '0.0';
     barsHtml += `<div class="chart-col" style="flex:1;">
       <div class="chart-tip">

@@ -6,25 +6,25 @@ const IL_DATA = {
 
   // Program totals (cumulative since launch May 1, 2026)
   total_quotes:  3826,
-  total_orders:  724,
-  conv_rate:     18.9,
+  total_orders:  955,
+  conv_rate:     25.0,
 
   // Cancel rate impact
-  cancel_delta_7d:  -4.5,
-  cancel_delta_30d: -6.7,
+  cancel_delta_7d:  -5.0,
+  cancel_delta_30d: -6.0,
   cancel_delta_primary_period: 30,   // always 30 — more sample, less week-to-week whiplash than the 7-day window
-  cancel_savings:   177248,
+  cancel_savings:   223554,
   ecr:              3700,   // avg revenue from one container — converts saved containers to $
 
   // 95% band on the 30-day delta and the savings that follow from it. Effective sample
   // is labor ORDERS, not containers — containers on the same order cancel together.
   cancel_range: {
-  "delta_low": -9.8,
-  "delta_high": -3.6,
-  "savings_low": 95238,
-  "savings_high": 259259,
-  "margin_pp": 3.1,
-  "effective_n": 504
+  "delta_low": -8.7,
+  "delta_high": -3.3,
+  "savings_low": 122955,
+  "savings_high": 324153,
+  "margin_pp": 2.7,
+  "effective_n": 713
 },
 
   // Cancel rate by BOOKING-MONTH cohort. The blended delta above hides drift —
@@ -34,32 +34,32 @@ const IL_DATA = {
   {
     "month": "2026-05",
     "label": "May",
-    "labor_containers": 0,
+    "labor_containers": 96,
     "mature": true,
     "complete_after": "Jun 30",
-    "labor_cr": null,
-    "regular_cr": null,
-    "delta": null
+    "labor_cr": 16.7,
+    "regular_cr": 21.5,
+    "delta": -4.8
   },
   {
     "month": "2026-06",
     "label": "Jun",
-    "labor_containers": 6,
+    "labor_containers": 134,
     "mature": true,
     "complete_after": "Jul 30",
-    "labor_cr": 33.3,
-    "regular_cr": 23.9,
-    "delta": 9.4
+    "labor_cr": 15.7,
+    "regular_cr": 24.0,
+    "delta": -8.3
   },
   {
     "month": "2026-07",
     "label": "Jul",
-    "labor_containers": 81,
+    "labor_containers": 156,
     "mature": true,
     "complete_after": "Aug 30",
-    "labor_cr": 7.4,
+    "labor_cr": 13.5,
     "regular_cr": 23.4,
-    "delta": -16.0
+    "delta": -9.9
   },
   {
     "month": "2026-08",
@@ -68,28 +68,28 @@ const IL_DATA = {
     "mature": true,
     "complete_after": "Sep 30",
     "labor_cr": 18.0,
-    "regular_cr": 20.3,
-    "delta": -2.3
+    "regular_cr": 20.2,
+    "delta": -2.2
   },
   {
     "month": "2026-09",
     "label": "Sep",
-    "labor_containers": 219,
+    "labor_containers": 216,
     "mature": true,
     "complete_after": "Oct 30",
-    "labor_cr": 16.4,
+    "labor_cr": 16.7,
     "regular_cr": 19.6,
-    "delta": -3.2
+    "delta": -3.0
   },
   {
     "month": "2026-10",
     "label": "Oct",
-    "labor_containers": 157,
+    "labor_containers": 154,
     "mature": true,
     "complete_after": "Nov 30",
-    "labor_cr": 12.7,
+    "labor_cr": 12.3,
     "regular_cr": 19.6,
-    "delta": -6.9
+    "delta": -7.3
   },
   {
     "month": "2026-11",
@@ -100,67 +100,57 @@ const IL_DATA = {
     "labor_cr": 15.4,
     "regular_cr": 23.1,
     "delta": -7.7
-  },
-  {
-    "month": "2026-12",
-    "label": "Dec",
-    "labor_containers": 0,
-    "mature": false,
-    "complete_after": "Jan 30",
-    "labor_cr": null,
-    "regular_cr": null,
-    "delta": null
   }
 ],
 
   // Raw numbers behind each delta — powers the hover tooltips on the cancel cards.
   cancel_detail_7d:  {
   "days": 7,
-  "labor_containers": 816,
-  "labor_cancelled": 56,
-  "labor_cr": 6.9,
-  "regular_containers": 39047,
-  "regular_cancelled": 4329,
+  "labor_containers": 1112,
+  "labor_cancelled": 69,
+  "labor_cr": 6.2,
+  "regular_containers": 39546,
+  "regular_cancelled": 4387,
   "regular_cr": 11.1,
-  "agents": 66,
+  "agents": 68,
   "cutoff": "2026-11-29",
   "covers_from": "May 1",
   "covers_to": "Nov 29"
 },
   cancel_detail_30d: {
   "days": 30,
-  "labor_containers": 715,
-  "labor_cancelled": 108,
-  "labor_cr": 15.1,
-  "regular_containers": 35166,
-  "regular_cancelled": 7532,
+  "labor_containers": 1007,
+  "labor_cancelled": 157,
+  "labor_cr": 15.6,
+  "regular_containers": 35046,
+  "regular_cancelled": 7509,
   "regular_cr": 21.4,
-  "agents": 62,
+  "agents": 64,
   "cutoff": "2026-11-06",
   "covers_from": "May 1",
   "covers_to": "Nov 6"
 },
-  projected_rollout_savings: "~$1,375,070",
+  projected_rollout_savings: "~$1,734,306",
   projected_rollout_agents:  400,
   projected_rollout_detail: {
-  "savings": 177248,
+  "savings": 223554,
   "months_elapsed": 7.19,
-  "monthly_savings": 24637,
+  "monthly_savings": 31073,
   "active_agents": 86,
-  "monthly_per_agent": 286,
+  "monthly_per_agent": 361,
   "rollout_agents": 400,
-  "containers_actual": 47.9,
-  "containers_implied": 372
+  "containers_actual": 60.4,
+  "containers_implied": 469
 },
 
   // Computed, not manual. Distinct PODS orders with labor / all orders booked by roster
   // agents, since launch. NOT maturity-filtered — attachment is known at booking.
-  labor_attach_rate: 1.12,
+  labor_attach_rate: 1.51,
   labor_attach_detail: {
-  "labor_orders": 609,
-  "labor_containers": 862,
-  "total_orders": 54360,
-  "agents": 66,
+  "labor_orders": 818,
+  "labor_containers": 1157,
+  "total_orders": 54107,
+  "agents": 68,
   "roster": 129,
   "from": "May 1",
   "to": "Dec 6"
@@ -171,15 +161,15 @@ const IL_DATA = {
   total_agents:  129,
 
   // Prior week values (for trajectory narrative)
-  prev_orders:  749,
-  prev_quotes:  3046,
-  prev_savings: 161638,
+  prev_orders:  724,
+  prev_quotes:  3826,
+  prev_savings: 177248,
 
   // Department breakdown
   depts: {
-    Sales: { total: 66, active: 48, orders: 452, quotes: 1785, pitch_rate: 5.2, conv_rate: 25.3 },
-    SST:   { total: 18,   active: 16,   orders: 104,   quotes: 805,   pitch_rate: 13.1,   conv_rate: 12.9   },
-    OB:    { total: 43,    active: 20,    orders: 50,    quotes: 491,    pitch_rate: 3.5,    conv_rate: 10.2    },
+    Sales: { total: 66, active: 48, orders: 543, quotes: 1785, pitch_rate: 5.2, conv_rate: 30.4 },
+    SST:   { total: 18,   active: 16,   orders: 203,   quotes: 805,   pitch_rate: 13.6,   conv_rate: 25.2   },
+    OB:    { total: 43,    active: 20,    orders: 79,    quotes: 491,    pitch_rate: 3.5,    conv_rate: 16.1    },
   },
 
   // Silent agent breakdown by location + dept
@@ -677,7 +667,7 @@ const IL_DATA = {
     "desc": "23 of 43 silent",
     "silent": 23,
     "est_containers": "9,245",
-    "est_missed": "202",
+    "est_missed": "263",
     "priority": "Critical"
   },
   {
@@ -685,15 +675,15 @@ const IL_DATA = {
     "desc": "18 of 66 silent",
     "silent": 18,
     "est_containers": "9,060",
-    "est_missed": "198",
+    "est_missed": "257",
     "priority": "High"
   },
   {
     "dept": "SST",
     "desc": "2 of 18 silent",
     "silent": 2,
-    "est_containers": "732",
-    "est_missed": "16",
+    "est_containers": "437",
+    "est_missed": "12",
     "priority": "Moderate"
   }
 ],
@@ -705,21 +695,35 @@ const IL_DATA = {
     "dept": "HaH",
     "loc": "\u2014",
     "quoted": 688,
-    "booked": 106
+    "booked": 112
   },
   {
     "name": "Catherine Saitta",
     "dept": "Sales",
     "loc": "CLW",
     "quoted": 129,
-    "booked": 58
+    "booked": 88
   },
   {
     "name": "Amy Sisterman",
     "dept": "Sales",
     "loc": "CLW",
     "quoted": 228,
-    "booked": 45
+    "booked": 70
+  },
+  {
+    "name": "Sara Messenger",
+    "dept": "SST",
+    "loc": "CLW",
+    "quoted": 104,
+    "booked": 44
+  },
+  {
+    "name": "Jeanielle Navarro",
+    "dept": "SST",
+    "loc": "CNX",
+    "quoted": 137,
+    "booked": 40
   },
   {
     "name": "Valerie Mabe",
@@ -729,11 +733,18 @@ const IL_DATA = {
     "booked": 38
   },
   {
-    "name": "Sara Messenger",
+    "name": "Kimberly Thebeau",
+    "dept": "Sales",
+    "loc": "CLW",
+    "quoted": 126,
+    "booked": 35
+  },
+  {
+    "name": "Johnny Cardinale",
     "dept": "SST",
     "loc": "CLW",
-    "quoted": 104,
-    "booked": 29
+    "quoted": 155,
+    "booked": 33
   },
   {
     "name": "Amy Ashmore",
@@ -741,13 +752,6 @@ const IL_DATA = {
     "loc": "CLW",
     "quoted": 63,
     "booked": 28
-  },
-  {
-    "name": "Kimberly Thebeau",
-    "dept": "Sales",
-    "loc": "CLW",
-    "quoted": 126,
-    "booked": 27
   },
   {
     "name": "Donavan O. Mitchell",
@@ -764,24 +768,31 @@ const IL_DATA = {
     "booked": 23
   },
   {
+    "name": "Christina Morales",
+    "dept": "OB",
+    "loc": "CLW",
+    "quoted": 52,
+    "booked": 20
+  },
+  {
     "name": "Kasey M. Lockhart",
     "dept": "Sales",
     "loc": "CLW",
     "quoted": 38,
-    "booked": 19
+    "booked": 20
   },
   {
-    "name": "Johnny Cardinale",
-    "dept": "SST",
-    "loc": "CLW",
-    "quoted": 155,
+    "name": "Princess Heidi Sesma",
+    "dept": "Service",
+    "loc": "CNX",
+    "quoted": 54,
     "booked": 18
   },
   {
-    "name": "Jeanielle Navarro",
-    "dept": "SST",
-    "loc": "CNX",
-    "quoted": 137,
+    "name": "Gregory D. Bell",
+    "dept": "Sales",
+    "loc": "CLW",
+    "quoted": 112,
     "booked": 17
   },
   {
@@ -792,11 +803,32 @@ const IL_DATA = {
     "booked": 17
   },
   {
+    "name": "James Onnagan",
+    "dept": "SST",
+    "loc": "CNX",
+    "quoted": 43,
+    "booked": 17
+  },
+  {
+    "name": "Carmie Nillama",
+    "dept": "SST",
+    "loc": "CNX",
+    "quoted": 67,
+    "booked": 16
+  },
+  {
     "name": "Wendy Horowitz",
     "dept": "Sales",
     "loc": "CLW",
     "quoted": 41,
     "booked": 16
+  },
+  {
+    "name": "Charmaine Bacay",
+    "dept": "OB",
+    "loc": "CNX",
+    "quoted": 132,
+    "booked": 15
   },
   {
     "name": "Jorden N. Murray",
@@ -813,17 +845,10 @@ const IL_DATA = {
     "booked": 14
   },
   {
-    "name": "Princess Heidi Sesma",
-    "dept": "Service",
+    "name": "Mica Mae Maniego",
+    "dept": "SST",
     "loc": "CNX",
-    "quoted": 54,
-    "booked": 12
-  },
-  {
-    "name": "Christina Morales",
-    "dept": "OB",
-    "loc": "CLW",
-    "quoted": 52,
+    "quoted": 40,
     "booked": 12
   },
   {
@@ -831,6 +856,20 @@ const IL_DATA = {
     "dept": "OB",
     "loc": "CLW",
     "quoted": 24,
+    "booked": 12
+  },
+  {
+    "name": "Felicia Knight",
+    "dept": "SST",
+    "loc": "CLW",
+    "quoted": 62,
+    "booked": 11
+  },
+  {
+    "name": "Ted Johnson",
+    "dept": "Sales",
+    "loc": "CLW",
+    "quoted": 30,
     "booked": 11
   },
   {
@@ -839,13 +878,6 @@ const IL_DATA = {
     "loc": "CLW",
     "quoted": 19,
     "booked": 11
-  },
-  {
-    "name": "James Onnagan",
-    "dept": "SST",
-    "loc": "CNX",
-    "quoted": 43,
-    "booked": 10
   },
   {
     "name": "James Meckfessel",
@@ -862,10 +894,17 @@ const IL_DATA = {
     "booked": 8
   },
   {
-    "name": "Mica Mae Maniego",
+    "name": "Donald Alfaro",
     "dept": "SST",
+    "loc": "CLW",
+    "quoted": 71,
+    "booked": 8
+  },
+  {
+    "name": "Jake Russel Bernardino",
+    "dept": "OB",
     "loc": "CNX",
-    "quoted": 40,
+    "quoted": 34,
     "booked": 8
   },
   {
@@ -876,17 +915,17 @@ const IL_DATA = {
     "booked": 8
   },
   {
-    "name": "Charmaine Bacay",
-    "dept": "OB",
+    "name": "Micah Joy Abrao",
+    "dept": "SST",
     "loc": "CNX",
-    "quoted": 132,
-    "booked": 7
+    "quoted": 23,
+    "booked": 8
   },
   {
-    "name": "Gregory D. Bell",
+    "name": "Katleen May Castro",
     "dept": "Sales",
-    "loc": "CLW",
-    "quoted": 112,
+    "loc": "CNX",
+    "quoted": 71,
     "booked": 7
   },
   {
@@ -895,6 +934,27 @@ const IL_DATA = {
     "loc": "CLW",
     "quoted": 37,
     "booked": 7
+  },
+  {
+    "name": "Nicole Slater",
+    "dept": "Sales",
+    "loc": "CLW",
+    "quoted": 26,
+    "booked": 7
+  },
+  {
+    "name": "Almira Castro",
+    "dept": "SST",
+    "loc": "CNX",
+    "quoted": 22,
+    "booked": 7
+  },
+  {
+    "name": "Jessa Rey Belontindos",
+    "dept": "OB",
+    "loc": "CNX",
+    "quoted": 87,
+    "booked": 6
   },
   {
     "name": "Dale Besida",
@@ -918,24 +978,10 @@ const IL_DATA = {
     "booked": 6
   },
   {
-    "name": "Katleen May Castro",
-    "dept": "Sales",
-    "loc": "CNX",
-    "quoted": 71,
-    "booked": 5
-  },
-  {
-    "name": "Felicia Knight",
-    "dept": "SST",
-    "loc": "CLW",
-    "quoted": 62,
-    "booked": 5
-  },
-  {
-    "name": "Jake Russel Bernardino",
+    "name": "Christopher Monaldi",
     "dept": "OB",
-    "loc": "CNX",
-    "quoted": 34,
+    "loc": "CLW",
+    "quoted": 31,
     "booked": 5
   },
   {
@@ -953,13 +999,6 @@ const IL_DATA = {
     "booked": 5
   },
   {
-    "name": "Jessa Rey Belontindos",
-    "dept": "OB",
-    "loc": "CNX",
-    "quoted": 87,
-    "booked": 4
-  },
-  {
     "name": "Alexander Cook",
     "dept": "Sales",
     "loc": "CLW",
@@ -974,24 +1013,10 @@ const IL_DATA = {
     "booked": 4
   },
   {
-    "name": "Nicole Slater",
-    "dept": "Sales",
-    "loc": "CLW",
-    "quoted": 26,
-    "booked": 4
-  },
-  {
-    "name": "Micah Joy Abrao",
+    "name": "Carmie Ann Gorospe",
     "dept": "SST",
     "loc": "CNX",
-    "quoted": 23,
-    "booked": 4
-  },
-  {
-    "name": "Almira Castro",
-    "dept": "SST",
-    "loc": "CNX",
-    "quoted": 22,
+    "quoted": 25,
     "booked": 4
   },
   {
@@ -1016,17 +1041,10 @@ const IL_DATA = {
     "booked": 4
   },
   {
-    "name": "Donald Alfaro",
-    "dept": "SST",
-    "loc": "CLW",
-    "quoted": 71,
-    "booked": 3
-  },
-  {
-    "name": "Carmie Ann Gorospe",
+    "name": "Maria Concepcion Cauguiran",
     "dept": "SST",
     "loc": "CNX",
-    "quoted": 25,
+    "quoted": 26,
     "booked": 3
   },
   {
@@ -1058,13 +1076,6 @@ const IL_DATA = {
     "booked": 3
   },
   {
-    "name": "Carmie Nillama",
-    "dept": "SST",
-    "loc": "CNX",
-    "quoted": 67,
-    "booked": 2
-  },
-  {
     "name": "Dawn Carreiro",
     "dept": "OB",
     "loc": "CLW",
@@ -1076,6 +1087,13 @@ const IL_DATA = {
     "dept": "Sales",
     "loc": "CLW",
     "quoted": 19,
+    "booked": 2
+  },
+  {
+    "name": "Ednalyn Mirandilla",
+    "dept": "OB",
+    "loc": "CNX",
+    "quoted": 11,
     "booked": 2
   },
   {
@@ -1114,20 +1132,6 @@ const IL_DATA = {
     "booked": 2
   },
   {
-    "name": "Christopher Monaldi",
-    "dept": "OB",
-    "loc": "CLW",
-    "quoted": 31,
-    "booked": 1
-  },
-  {
-    "name": "Maria Concepcion Cauguiran",
-    "dept": "SST",
-    "loc": "CNX",
-    "quoted": 26,
-    "booked": 1
-  },
-  {
     "name": "Henry Noble",
     "dept": "Sales",
     "loc": "CLW",
@@ -1142,18 +1146,25 @@ const IL_DATA = {
     "booked": 1
   },
   {
+    "name": "Aldwin Navarro",
+    "dept": "OB",
+    "loc": "CNX",
+    "quoted": 3,
+    "booked": 1
+  },
+  {
+    "name": "Ria Francisco",
+    "dept": "Sales",
+    "loc": "CNX",
+    "quoted": 3,
+    "booked": 1
+  },
+  {
     "name": "Seiha Ly",
     "dept": "Sales",
     "loc": "CLW",
     "quoted": 1,
     "booked": 1
-  },
-  {
-    "name": "Ted Johnson",
-    "dept": "Sales",
-    "loc": "CLW",
-    "quoted": 30,
-    "booked": 0
   },
   {
     "name": "Viviane Peux",
@@ -1167,13 +1178,6 @@ const IL_DATA = {
     "dept": "OB",
     "loc": "CLW",
     "quoted": 14,
-    "booked": 0
-  },
-  {
-    "name": "Ednalyn Mirandilla",
-    "dept": "OB",
-    "loc": "CNX",
-    "quoted": 11,
     "booked": 0
   },
   {
@@ -1212,13 +1216,6 @@ const IL_DATA = {
     "booked": 0
   },
   {
-    "name": "Aldwin Navarro",
-    "dept": "OB",
-    "loc": "CNX",
-    "quoted": 3,
-    "booked": 0
-  },
-  {
     "name": "Fern Vallido",
     "dept": "Service",
     "loc": "\u2014",
@@ -1235,13 +1232,6 @@ const IL_DATA = {
   {
     "name": "May Anthonette Clavel",
     "dept": "OB",
-    "loc": "CNX",
-    "quoted": 3,
-    "booked": 0
-  },
-  {
-    "name": "Ria Francisco",
-    "dept": "Sales",
     "loc": "CNX",
     "quoted": 3,
     "booked": 0
